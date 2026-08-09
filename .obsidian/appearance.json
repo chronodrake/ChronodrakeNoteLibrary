@@ -1,0 +1,17 @@
+{
+  "cssTheme": "",
+  "enabledCssSnippets": [
+    "Dragon JRPG",
+    "custom-callouts"
+  ],
+  "showViewHeader": true,
+  "showRibbon": false,
+  "theme": "obsidian",
+  "accentColor": "",
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "monospaceFontFamily": "",
+  "translucency": false,
+  "baseFontSizeAction": false,
+  "baseFontSize": 20
+}

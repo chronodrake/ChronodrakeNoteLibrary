@@ -1,0 +1,307 @@
+{
+  "main": {
+    "id": "5324373015726ba8",
+    "type": "split",
+    "children": [
+      {
+        "id": "9cfb0067aff258a3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "626dad31626baff6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Atlas/Notes/Atomic/对象.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "对象"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2cf5b754b2768ff7",
+    "type": "split",
+    "children": [
+      {
+        "id": "3b5733a92d5e4ecd",
+        "type": "tabs",
+        "dimension": 35.38928210313448,
+        "children": [
+          {
+            "id": "10cf580df8317f98",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          },
+          {
+            "id": "82fc78cb239b9426",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4511bcceb9081c3c",
+        "type": "tabs",
+        "dimension": 64.61071789686552,
+        "children": [
+          {
+            "id": "8b06369ccff86966",
+            "type": "leaf",
+            "state": {
+              "type": "recent-files",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "recent-files"
+            }
+          },
+          {
+            "id": "297e86b789c053e9",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 398
+  },
+  "right": {
+    "id": "7212b9c52d84ac62",
+    "type": "split",
+    "children": [
+      {
+        "id": "b940534b9069d841",
+        "type": "tabs",
+        "dimension": 56.2953995157385,
+        "children": [
+          {
+            "id": "7f867364888ffdb6",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          },
+          {
+            "id": "f1ae75a009e7b353",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Calendar/Daily/2026-01-27.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 2026-01-27"
+            }
+          },
+          {
+            "id": "3d674134791d6743",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "Efforts/Areas/🎬自媒体.md"
+              },
+              "icon": "lucide-info",
+              "title": "File properties for 🎬自媒体"
+            }
+          },
+          {
+            "id": "2b5b8fa966265e75",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          }
+        ]
+      },
+      {
+        "id": "faab286fec234434",
+        "type": "tabs",
+        "dimension": 43.7046004842615,
+        "children": [
+          {
+            "id": "db50eabcf96a3690",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "+/示例笔记库更新记录.md",
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "示例笔记库更新记录 的反向链接列表"
+            }
+          },
+          {
+            "id": "a167ae0f9dbd9f31",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "+/示例笔记库更新记录.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "示例笔记库更新记录 的出链列表"
+            }
+          },
+          {
+            "id": "d1720a417e53d722",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "alphabetical",
+                "useHierarchy": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "command-palette:打开命令面板": false,
+      "zk-prefixer:创建时间戳笔记": false,
+      "workspaces:管理工作区布局": false,
+      "bases:新建数据库": false,
+      "periodic-notes:Open today": false,
+      "templater-obsidian:Templater": false,
+      "homepage:Open homepage": false,
+      "local-backup:Run local backup": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "darlal-switcher-plus:Open in Headings Mode": false,
+      "darlal-switcher-plus:Open Symbols for the active editor": false
+    }
+  },
+  "active": "626dad31626baff6",
+  "lastOpenFiles": [
+    "Atlas/Notes/Atomic/对象的状态表征.md",
+    "Atlas/Notes/Atomic/对象.md",
+    "Calendar/Daily/2026-08-09.md",
+    "Calendar/Daily/2026-08-08.md",
+    "Calendar/Daily.md",
+    "Calendar/Monthly.md",
+    "Atlas/Notes/Atomic/物理/理论力学/理论力学--原子对象与状态参量.md",
+    "Atlas/Maps/知识总图.md",
+    "Atlas/Maps.md",
+    "🏠 Home.md",
+    "x/buttons.md",
+    "📱 Home Mobile.md",
+    "Calendar/Monthly/2026-08.md",
+    "x/Templates/TEMPLATE-Fleeting.md",
+    "Atlas/Notes/Fleeting",
+    "x/Templates/TEMPLATE-Project.md",
+    "x/Templates/TEMPLATE-Area.md",
+    "x/Templates/TEMPLATE-Daily.md",
+    "x/Attachments/dragon-pet.gif",
+    "力扣每日刷题.md",
+    "历史现场.md",
+    "任务队列.md",
+    "x/字体与主题说明.md",
+    "x/Templates/Drawing 2026-08-08 20.14.29.md",
+    "x/Templates/TEMPLATE-Notes.md",
+    "x/Templates/TEMPLATE-Monthly.md",
+    "Atlas/Notes/Atomic/物理/大学物理/电磁学系统理解--静电场.md",
+    "Calendar/Weekly/2026-W32.md",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/QQ_1776836327429.png",
+    "Atlas/Maps/迁移主题/美术",
+    "Atlas/Notes/Atomic/美术",
+    "迁移/原始笔记/美术",
+    "Atlas/Maps/迁移主题/电子信息/stm32",
+    "Atlas/Maps/迁移主题/电子信息",
+    "Atlas/Notes/Atomic/电子信息/stm32",
+    "Atlas/Notes/Atomic/电子信息",
+    "迁移/原始笔记/电子信息/stm32",
+    "迁移/原始笔记/电子信息",
+    "迁移/原始资源/课程笔记/高程/高级程序语言设计笔记.assets/image-20260318134337001.png",
+    "迁移/原始资源/课程笔记/高程/高级程序语言设计笔记.assets/96fe0a32c58e7b9dba5a849fe38ccfc6.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/QQ_1776837218109.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/QQ_1776836420366.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/QQ_1776836164981.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/45adc3ec6f239b313354a3c396a1af87.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/535d7579fbda8c310478da8947240f6c.png",
+    "迁移/原始资源/课程笔记/高程/高程习题课.assets/2f1f4bd77e1de1fb00cf2b7d461c9979.png",
+    "Atlas/Untitled.canvas",
+    "x/Canvas/2026-W02.canvas",
+    "Atlas/Canvas/Linear Algebra.canvas",
+    "Atlas/Canvas/Untitled.canvas",
+    "+/Flomo Canvas.canvas"
+  ]
+}
