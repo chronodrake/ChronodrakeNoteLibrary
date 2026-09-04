@@ -1,0 +1,602 @@
+:root {
+  --dragon-font: "锐字太空奇遇像素简-闪", "Zpix", "Press Start 2P", "Microsoft YaHei UI", sans-serif;
+  --dragon-mono: "Fusion Pixel", "Zpix", Consolas, monospace;
+  --dragon-void: #080b18;
+  --dragon-night: #0d1428;
+  --dragon-panel: #121d38;
+  --dragon-panel-light: #1b2a4b;
+  --dragon-ink: #eaf7ff;
+  --dragon-muted: #9bb0c9;
+  --dragon-cyan: #61e7e0;
+  --dragon-blue: #65aaff;
+  --dragon-fire: #ff9957;
+  --dragon-gold: #ffe08a;
+  --dragon-pink: #ff6f91;
+  --dragon-border: #41648e;
+}
+
+body {
+  --font-text: var(--dragon-font);
+  --font-interface: var(--dragon-font);
+  --font-monospace: var(--dragon-mono);
+  --background-primary: var(--dragon-night);
+  --background-primary-alt: var(--dragon-void);
+  --background-secondary: #0a1021;
+  --background-secondary-alt: var(--dragon-panel);
+  --background-modifier-border: var(--dragon-border);
+  --text-normal: var(--dragon-ink);
+  --text-muted: var(--dragon-muted);
+  --text-faint: #667b9d;
+  --text-accent: var(--dragon-cyan);
+  --interactive-accent: var(--dragon-fire);
+  --interactive-accent-hover: var(--dragon-gold);
+  --link-color: var(--dragon-cyan);
+  --link-color-hover: var(--dragon-gold);
+  --h1-color: var(--dragon-gold);
+  --h2-color: var(--dragon-fire);
+  --h3-color: var(--dragon-cyan);
+  --tag-color: var(--dragon-blue);
+  --tag-background: #19355a;
+  --callout-border-width: 3px;
+  --callout-radius: 0px;
+}
+
+.workspace-tab-header-container,
+.workspace-ribbon,
+.nav-header {
+  background: var(--dragon-void);
+}
+
+.workspace-tab-header-inner,
+.workspace-tab-header {
+  background: var(--dragon-panel);
+}
+
+.workspace-tab-header-inner {
+  border-bottom: 2px solid var(--dragon-border);
+}
+
+.nav-folder-title,
+.nav-file-title {
+  border-left: 3px solid transparent;
+  transition: background 80ms linear, border-color 80ms linear;
+}
+
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background: var(--dragon-panel-light);
+  border-left-color: var(--dragon-fire);
+}
+
+.nav-folder-title-content,
+.nav-file-title-content {
+  letter-spacing: 0.02em;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  background:
+    linear-gradient(rgba(21, 37, 67, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 37, 67, 0.16) 1px, transparent 1px),
+    var(--dragon-night);
+  background-size: 16px 16px;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-content {
+  max-width: 980px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+.markdown-preview-view h1,
+.markdown-source-view.mod-cm6 .cm-header-1 {
+  padding-bottom: 0.35em;
+  border-bottom: 4px solid var(--dragon-fire);
+  text-shadow: 3px 3px 0 #192847;
+}
+
+.markdown-preview-view h2,
+.markdown-source-view.mod-cm6 .cm-header-2 {
+  border-left: 5px solid var(--dragon-cyan);
+  padding-left: 0.55em;
+}
+
+.markdown-preview-view h3,
+.markdown-source-view.mod-cm6 .cm-header-3 {
+  color: var(--dragon-cyan);
+}
+
+.markdown-preview-view code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  color: var(--dragon-gold);
+  background: #101f3e;
+  border: 1px solid var(--dragon-border);
+  border-radius: 0;
+  padding: 0.1em 0.3em;
+}
+
+.markdown-preview-view pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  background: #070d1e;
+  border: 2px solid var(--dragon-border);
+  box-shadow: 4px 4px 0 #050812;
+}
+
+.markdown-preview-view blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  border-left: 5px solid var(--dragon-fire);
+  background: rgba(26, 44, 77, 0.66);
+  color: var(--dragon-ink);
+}
+
+.callout {
+  border: 2px solid var(--dragon-border);
+  box-shadow: 4px 4px 0 #050812;
+  background: rgba(19, 34, 62, 0.88);
+}
+
+.callout[data-callout="dragon"] {
+  --callout-color: 255, 153, 87;
+  --callout-icon: lucide-flame;
+}
+
+.callout[data-callout="arcane"] {
+  --callout-color: 97, 231, 224;
+  --callout-icon: lucide-sparkles;
+}
+
+.callout[data-callout="quest"] {
+  --callout-color: 101, 170, 255;
+  --callout-icon: lucide-swords;
+}
+
+.table-view-table,
+.markdown-preview-view table {
+  border: 2px solid var(--dragon-border);
+  background: rgba(12, 23, 45, 0.9);
+}
+
+.markdown-preview-view th,
+.table-view-table thead {
+  color: var(--dragon-gold);
+  background: #1b3157;
+}
+
+.markdown-preview-view td,
+.markdown-preview-view th {
+  border-color: var(--dragon-border);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--dragon-cyan);
+  border-radius: 0;
+  background: var(--dragon-void);
+  vertical-align: -2px;
+}
+
+input[type="checkbox"]::after {
+  content: "";
+  display: none;
+  width: 7px;
+  height: 7px;
+  margin: 2px;
+  background: var(--dragon-fire);
+}
+
+input[type="checkbox"]:checked::after {
+  display: block;
+}
+
+.jrpg-title {
+  padding: 2.2em 1.8em 1.8em;
+  margin: 0 0 1.4em;
+  border: 4px solid var(--dragon-fire);
+  background: linear-gradient(135deg, #12294b, #16152f 65%, #321b36);
+  box-shadow: 8px 8px 0 #050812;
+  text-align: center;
+}
+
+.jrpg-title h1 {
+  border-bottom: 0;
+  margin: 0.25em 0;
+  font-size: 2.2em;
+}
+
+.jrpg-kicker,
+.jrpg-footer {
+  color: var(--dragon-cyan);
+  font-family: var(--dragon-mono);
+  letter-spacing: 0.12em;
+  font-size: 0.75em;
+}
+
+.jrpg-subtitle {
+  color: var(--dragon-muted);
+}
+
+.jrpg-footer {
+  margin-top: 2.5em;
+  text-align: center;
+}
+
+.markdown-preview-view.dragon-home,
+.markdown-source-view.dragon-home .cm-scroller {
+  padding-top: 3em;
+}
+
+.markdown-preview-view.dragon-home h2,
+.markdown-source-view.dragon-home .cm-header-2 {
+  margin-top: 1.7em;
+}
+
+.metadata-container {
+  border: 1px solid var(--dragon-border);
+  background: rgba(9, 17, 34, 0.72);
+}
+
+.status-bar {
+  background: var(--dragon-void);
+  color: var(--dragon-muted);
+  border-top: 2px solid var(--dragon-border);
+}
+
+.suggestion-container,
+.menu {
+  border: 2px solid var(--dragon-cyan);
+  background: var(--dragon-panel);
+  box-shadow: 6px 6px 0 #050812;
+}
+
+/* ===== DRAGON PET DECORATION ===== */
+.markdown-preview-view.dragon-home {
+  position: relative;
+  overflow: hidden;
+}
+
+.markdown-preview-view.dragon-home::before,
+.markdown-source-view.dragon-home::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  right: 1.5em;
+  bottom: 2.5em;
+  width: 260px;
+  height: 220px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(135deg, rgba(8, 11, 24, 0.18), rgba(8, 11, 24, 0.8)),
+    url("../../x/Attachments/dragon-pet.gif");
+  background-position: center, center;
+  background-size: cover, contain;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.22;
+  filter: saturate(1.35) contrast(1.08);
+}
+
+.markdown-preview-view.dragon-home > * {
+  position: relative;
+  z-index: 1;
+}
+
+.jrpg-title {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  padding-right: 190px;
+}
+
+.jrpg-title::before {
+  content: "◆ DRAGON CORE // 01";
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  color: var(--dragon-fire);
+  font-family: var(--dragon-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.12em;
+}
+
+.jrpg-title::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: -12px;
+  width: 190px;
+  height: 190px;
+  background: url("../../x/Attachments/dragon-pet.gif") center / contain no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.jrpg-title h1,
+.jrpg-title .jrpg-subtitle,
+.jrpg-title .jrpg-kicker {
+  position: relative;
+  z-index: 1;
+}
+
+.dragon-home.callout[data-callout="quest"],
+.markdown-preview-view.dragon-home .callout[data-callout="quest"],
+.markdown-source-view.dragon-home .callout[data-callout="quest"] {
+  border-color: var(--dragon-blue);
+  background: linear-gradient(90deg, rgba(32, 69, 119, 0.86), rgba(18, 31, 60, 0.84));
+}
+
+.dragon-home.callout[data-callout="dragon"],
+.markdown-preview-view.dragon-home .callout[data-callout="dragon"],
+.markdown-source-view.dragon-home .callout[data-callout="dragon"] {
+  background: linear-gradient(90deg, rgba(91, 42, 42, 0.76), rgba(18, 31, 60, 0.86));
+}
+
+.dragon-home.callout[data-callout="arcane"],
+.markdown-preview-view.dragon-home .callout[data-callout="arcane"],
+.markdown-source-view.dragon-home .callout[data-callout="arcane"] {
+  background: linear-gradient(90deg, rgba(24, 78, 88, 0.72), rgba(18, 31, 60, 0.86));
+}
+
+.callout[data-callout="command"] {
+  --callout-color: 255, 224, 138;
+  --callout-icon: lucide-shield;
+  border: 3px double var(--dragon-gold);
+  background:
+    linear-gradient(135deg, rgba(255, 224, 138, 0.06) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(315deg, rgba(97, 231, 224, 0.05) 25%, transparent 25%) 0 0 / 12px 12px,
+    rgba(8, 16, 34, 0.94);
+  box-shadow: 6px 6px 0 #050812;
+}
+
+.callout[data-callout="command"] > .callout-title {
+  padding: 0.7em 0.9em;
+  border-bottom: 2px solid var(--dragon-border);
+  color: var(--dragon-gold);
+  font-family: var(--dragon-mono);
+  letter-spacing: 0.08em;
+}
+
+.callout[data-callout="command"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 0.8em;
+  padding: 1em;
+}
+
+.callout[data-callout="command"] > .callout-content > p {
+  min-width: 0;
+  margin: 0;
+}
+
+/* ===== BUTTONS PLUGIN FIX + PIXEL UI ===== */
+.jrpg-button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  padding: 1em;
+  border: 2px solid var(--dragon-border);
+  background:
+    linear-gradient(45deg, rgba(97, 231, 224, 0.06) 25%, transparent 25%) 0 0 / 8px 8px,
+    var(--dragon-void);
+  box-shadow: 5px 5px 0 #050812;
+}
+
+.jrpg-button-grid .block-language-button {
+  display: inline-block;
+  flex: 1 1 150px;
+  min-width: 140px;
+  padding: 0;
+  margin: 0;
+}
+
+.jrpg-button-grid button.button-default,
+.markdown-preview-view.dragon-home button.button-default,
+.markdown-source-view.dragon-home button.button-default,
+.callout[data-callout="command"] button.button-default {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65em 0.8em;
+  margin: 0;
+  border: 3px solid var(--dragon-cyan) !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #203c67, #12233f) !important;
+  color: var(--dragon-ink) !important;
+  font-family: var(--dragon-font);
+  font-size: 0.9em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 2px 2px 0 #07101f;
+  box-shadow: 4px 4px 0 #050812;
+  transform: translate(0, 0);
+  transition: transform 80ms linear, box-shadow 80ms linear, filter 80ms linear;
+}
+
+.jrpg-button-grid button.button-default:hover,
+.markdown-preview-view.dragon-home button.button-default:hover,
+.markdown-source-view.dragon-home button.button-default:hover,
+.callout[data-callout="command"] button.button-default:hover {
+  border-color: var(--dragon-gold) !important;
+  background: linear-gradient(180deg, #315b8f, #1a335a) !important;
+  color: #ffffff !important;
+  box-shadow: 2px 2px 0 #050812;
+  transform: translate(2px, 2px);
+  filter: brightness(1.12);
+}
+
+.jrpg-button-grid button.button-default:active,
+.markdown-preview-view.dragon-home button.button-default:active,
+.markdown-source-view.dragon-home button.button-default:active,
+.callout[data-callout="command"] button.button-default:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.jrpg-button-grid button.button-default.orange,
+.markdown-preview-view.dragon-home button.button-default.orange,
+.markdown-source-view.dragon-home button.button-default.orange {
+  border-color: var(--dragon-fire) !important;
+}
+
+.jrpg-button-grid button.button-default.blue,
+.markdown-preview-view.dragon-home button.button-default.blue,
+.markdown-source-view.dragon-home button.button-default.blue {
+  border-color: var(--dragon-blue) !important;
+}
+
+.jrpg-button-grid button.button-default.green,
+.markdown-preview-view.dragon-home button.button-default.green,
+.markdown-source-view.dragon-home button.button-default.green {
+  border-color: var(--dragon-cyan) !important;
+}
+
+.jrpg-button-grid button.button-default.purple,
+.markdown-preview-view.dragon-home button.button-default.purple,
+.markdown-source-view.dragon-home button.button-default.purple {
+  border-color: #c495ff !important;
+}
+
+.jrpg-button-grid button.button-default.yellow,
+.markdown-preview-view.dragon-home button.button-default.yellow,
+.markdown-source-view.dragon-home button.button-default.yellow {
+  border-color: var(--dragon-gold) !important;
+}
+
+.button-error {
+  display: inline-block;
+  padding: 0.65em 0.8em;
+  border: 3px solid var(--dragon-pink);
+  background: #3a1730;
+  color: #ffffff;
+  font-family: var(--dragon-font);
+}
+
+.callout[data-callout="command"] button.button-inline {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+
+.callout[data-callout="command"] button.button-inline > div {
+  width: 100% !important;
+}
+
+/* ===== PIXEL ORNAMENTS ===== */
+.markdown-preview-view.dragon-home hr {
+  height: 6px;
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent 0 4%, var(--dragon-fire) 4% 8%, transparent 8% 12%, var(--dragon-cyan) 12% 88%, transparent 88% 92%, var(--dragon-fire) 92% 96%, transparent 96%);
+}
+
+.markdown-preview-view.dragon-home ul > li::marker {
+  color: var(--dragon-fire);
+}
+
+.markdown-preview-view.dragon-home ol > li::marker {
+  color: var(--dragon-cyan);
+  font-family: var(--dragon-mono);
+}
+
+.markdown-preview-view.dragon-home .metadata-container,
+.markdown-source-view.dragon-home .metadata-container {
+  border-left: 4px solid var(--dragon-fire);
+}
+
+/* ===== EXTRA JRPG ORNAMENTS ===== */
+.workspace-leaf-content::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(97, 231, 224, 0.12);
+}
+
+.workspace-leaf-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+.markdown-preview-view.dragon-home h2::after {
+  content: "  ◆ ◆";
+  color: var(--dragon-gold);
+  font-size: 0.55em;
+  letter-spacing: 0.2em;
+  vertical-align: middle;
+}
+
+.markdown-preview-view.dragon-home .internal-link,
+.markdown-source-view.dragon-home .internal-link {
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(97, 231, 224, 0.55);
+}
+
+.markdown-preview-view.dragon-home .internal-link:hover,
+.markdown-source-view.dragon-home .internal-link:hover {
+  border-bottom-style: solid;
+  text-shadow: 0 0 8px rgba(97, 231, 224, 0.55);
+}
+
+.nav-folder.mod-root > .nav-folder-title::before {
+  content: "◆";
+  color: var(--dragon-fire);
+  margin-right: 0.35em;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dragon-void);
+  border-left: 1px solid var(--dragon-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(0deg, var(--dragon-border) 0 5px, #28405f 5px 10px);
+  border: 2px solid var(--dragon-void);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dragon-fire);
+}
+
+@media (max-width: 700px) {
+  .jrpg-title {
+    min-height: 110px;
+    padding-right: 90px;
+  }
+
+  .jrpg-title::after {
+    width: 105px;
+    height: 105px;
+  }
+
+  .markdown-preview-view.dragon-home::before,
+  .markdown-source-view.dragon-home::before {
+    right: -70px;
+    opacity: 0.13;
+  }
+
+  .jrpg-button-grid .block-language-button {
+    flex-basis: 100%;
+  }
+
+  .callout[data-callout="command"] > .callout-content {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .callout[data-callout="command"] > .callout-content {
+    grid-template-columns: 1fr;
+  }
+}

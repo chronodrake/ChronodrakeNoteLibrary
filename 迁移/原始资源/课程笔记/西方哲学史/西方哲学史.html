@@ -1,0 +1,2051 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.428571; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font-style: inherit; font-variant-caps: inherit; font-weight: inherit; font-width: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-size-adjust: inherit; font-kerning: inherit; font-variant-alternates: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-east-asian: inherit; font-variant-position: inherit; font-variant-emoji: inherit; font-feature-settings: inherit; font-optical-sizing: inherit; font-variation-settings: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; position: relative; }
+#write svg h1, #write svg h2, #write svg h3, #write svg h4, #write svg h5, #write svg h6, #write svg p { position: static; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignObject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right-width: 0px; border-right-style: none; border-right-color: currentcolor; background-color: inherit; }
+.CodeMirror-linenumber { -webkit-user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: medium; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom-width: 0px; border-bottom-style: none; border-bottom-color: currentcolor; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: medium; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.428571rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left-width: 28px; border-left-style: solid; border-left-color: transparent; border-right-width: 28px; border-right-style: solid; border-right-color: transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right-width: 8px; border-right-style: solid; border-right-color: transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left-width: 0.25em; border-left-style: solid; border-left-color: rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-theme_css">/* =========================================================
+   Chronomancer Theme - 西幻风格时空主题 (浅色版)
+   ========================================================= */
+
+/* 全局变量和基础设置 */
+:root {
+    /* 定义颜色变量 - 浅色蓝白配色 */
+    --bg-color: #f8fafc;              /* 浅蓝灰色背景 - 柔和的天空 */
+    --side-bar-bg-color: #f1f5f9;     /* 侧边栏背景 */
+    --text-color: #334155;            /* 文本颜色 - 深蓝灰色 */
+    --primary-color: #3b82f6;         /* 主色调 - 柔和蓝 */
+    --accent-color: #6366f1;          /* 强调色 - 靛蓝 */
+    --select-text-bg-color: #bfdbfe;  /* 文本选中背景 */
+    --control-text-color: #64748b;    /* 控制文本颜色 */
+    --control-text-hover-color: #475569; /* 控制文本悬停颜色 */
+    --item-hover-bg-color: #e2e8f0;   /* 项目悬停背景颜色 */
+    --active-file-bg-color: #dbeafe;  /* 激活文件背景颜色 */
+    --active-file-text-color: var(--primary-color); /* 激活文件文本颜色 */
+    --active-file-border-color: var(--accent-color); /* 激活文件边框颜色 */
+    --window-border: 1px solid #cbd5e1; /* 窗口边框 */
+    --border-color: #e2e8f0;          /* 边框颜色 */
+    --subtle-bg: #f1f5f9;            /* 微弱背景 */
+}
+
+/* =========================================================
+   字体定义
+   ========================================================= */
+
+/* PT Serif - 标题字体 */
+/* Open Sans - 正文字体 */
+/* Merriweather - 主要字体（替代PT Serif） */
+/* =========================================================
+   HTML 和 Body 选择器
+   ========================================================= */
+
+/* html: 设置根元素基础字体大小和抗锯齿 */
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/* body: 设置页面整体背景、字体和颜色 */
+body {
+    font-family: "Merriweather", "Georgia", "Times New Roman", serif;
+    background: var(--bg-color); /* 设置背景色，与背景图片匹配 */
+    color: var(--text-color);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* content: 设置 Typora 背景图片（Typora 专用选择器） */
+content {
+    background: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/background.jpg'); /* 背景图片路径 */
+    background-repeat: repeat; /* 重复背景图片 */
+    background-position: center; /* 居中显示 */
+}
+
+/* =========================================================
+   写作区域选择器
+   ========================================================= */
+
+/* #write: Typora 主内容区域，控制文章宽度和间距 */
+#write {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 50px;
+    background-color: rgba(255, 255, 255, 0.85); /* 半透明背景，让背景图片能够显示 */
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--border-color);
+    position: relative; /* 确保装饰元素能正确定位 */
+}
+
+/* 响应式设计 - 大屏幕 */
+@media only screen and (min-width: 1400px) {
+    #write {
+        max-width: 1024px;
+        padding: 50px 60px;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+    #write {
+        max-width: 1200px;
+        padding: 60px 80px;
+    }
+}
+
+/* 首个列表的特殊处理 */
+#write > ul:first-child,
+#write > ol:first-child {
+    margin-top: 30px;
+}
+
+/* =========================================================
+   标题选择器
+   ========================================================= */
+
+/* h1-h6: 各级标题，设置字体、大小、颜色和装饰效果 */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "PT Serif", serif;
+    font-weight: bold;
+    position: relative;
+    margin-top: 2em;
+    margin-bottom: 1em;
+    color: var(--primary-color);
+    text-shadow: none;
+    line-height: 1.3;
+    cursor: text;
+    border-bottom: none;
+}
+
+/* 标题悬停时的锚点样式 */
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+    color: var(--accent-color);
+}
+
+/* h1: 主标题 */
+h1 {
+    font-size: 2.5em;
+    line-height: 1.2;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.3em;
+    margin-top: 2.5em;
+    letter-spacing: -0.5px;
+    color: var(--primary-color);
+}
+
+/* h2: 二级标题 */
+h2 {
+    font-size: 2em;
+    line-height: 1.3;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.2em;
+    margin-top: 2em;
+    letter-spacing: -0.3px;
+    color: #1e40af;
+}
+
+/* h3: 三级标题 */
+h3 {
+    font-size: 1.5em;
+    line-height: 1.4;
+    margin-top: 1.8em;
+    color: var(--accent-color);
+}
+
+/* h4: 四级标题 */
+h4 {
+    font-size: 1.25em;
+    line-height: 1.5;
+    color: #334155;
+}
+
+/* h5: 五级标题 */
+h5 {
+    font-size: 1em;
+    line-height: 1.5;
+    color: #475569;
+}
+
+/* h6: 六级标题 */
+h6 {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* 聚焦模式下的标题标记 */
+@media (min-width: 980px) {
+    h3.md-focus:before,
+    h4.md-focus:before,
+    h5.md-focus:before,
+    h6.md-focus:before {
+        content: attr(data-heading);
+        color: var(--accent-color);
+        border: 1px solid var(--accent-color);
+        border-radius: 3px;
+        position: absolute;
+        left: -2em;
+        top: 0.1em;
+        font-size: 0.6em;
+        padding: 2px 6px;
+        vertical-align: bottom;
+        font-weight: normal;
+        line-height: normal;
+        font-family: "Open Sans", sans-serif;
+        text-transform: uppercase;
+    }
+}
+
+/* =========================================================
+   文本元素选择器
+   ========================================================= */
+
+/* p: 段落样式 */
+p {
+    margin: 1em 0;
+    text-align: justify;
+    text-justify: inter-word;
+    word-wrap: break-word;
+}
+
+/* 首个段落的特殊样式 */
+p.first {
+    display: inline-block;
+}
+
+/* a: 链接样式 */
+a {
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px dotted #93c5fd;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--primary-color);
+    text-shadow: none;
+}
+
+a:focus {
+    outline: thin dotted;
+    outline-color: var(--accent-color);
+}
+
+/* strong, b: 粗体文本 */
+strong, b {
+    color: #1e40af;
+    font-weight: bold;
+}
+
+/* em, i: 斜体文本 */
+em, i {
+    color: #475569;
+    font-style: italic;
+}
+
+/* mark: 高亮文本 */
+mark {
+    background: rgba(255, 215, 0, 0.3);
+    color: #fff;
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+/* sup.md-footnote: 脚注标记 */
+sup.md-footnote {
+    background-color: rgba(155, 89, 182, 0.5);
+    color: var(--primary-color);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    margin-left: 2px;
+}
+
+/* =========================================================
+   列表选择器
+   ========================================================= */
+
+/* ul, ol: 无序和有序列表 */
+ul, ol {
+    padding-left: 2em;
+    margin: 1em 0;
+}
+
+/* 嵌套列表 */
+ul ul, ol ol, ul ol, ol ul {
+    margin: 0.5em 0;
+}
+
+/* 使用星形作为无序列表标记 */
+ul {
+    list-style: none;
+}
+
+ul li {
+    position: relative;
+    padding-left: 0.5em;
+}
+
+ul li::before {
+    content: "✦";
+    color: var(--primary-color);
+    margin-right: 0.7em;
+    font-size: 0.7em;
+    position: absolute;
+    left: -0.3em;
+    top: 0.6em;
+}
+
+/* 嵌套无序列表 */
+ul ul li::before {
+    content: ""; /* 嵌套列表不显示额外标记，避免双点问题 */
+}
+
+/* 有序列表 */
+ol {
+    list-style: decimal;
+    padding-left: 2.5em;
+}
+
+/* =========================================================
+   引用块选择器
+   ========================================================= */
+
+/* blockquote: 引用块，设置左边框和背景 */
+blockquote {
+    border-left: 4px solid var(--primary-color);
+    padding: 1em 1.5em;
+    margin: 1.5em 0;
+    background: #eff6ff;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #475569;
+    position: relative;
+}
+
+/* 引用块的光晕效果 */
+blockquote::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg,
+        transparent,
+        var(--primary-color),
+        transparent);
+}
+
+/* 嵌套引用块 */
+blockquote blockquote {
+    padding-right: 0;
+    margin-left: 1em;
+}
+
+/* 聚焦模式下的引用块 */
+.on-focus-mode blockquote {
+    border-left-color: rgba(155, 89, 182, 0.5);
+}
+
+/* =========================================================
+   代码块选择器
+   ========================================================= */
+
+/* code, tt: 行内代码 */
+code, tt {
+    font-family: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
+    background: #eff6ff;
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+/* pre.md-fences: 代码块 */
+pre.md-fences {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1em 1.2em;
+    margin: 1.5em 0;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-family: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
+    font-size: 0.9em;
+    line-height: 1.5;
+    position: relative;
+}
+
+/* .md-lang: 代码语言标签 */
+.md-lang {
+    color: var(--primary-color);
+    font-family: "PT Serif", serif;
+    font-weight: bold;
+    position: absolute;
+    top: -0.5em;
+    right: 0.5em;
+    background: rgba(10, 14, 39, 0.9);
+    padding: 0.2em 0.6em;
+    border-radius: 3px;
+    border: 1px solid var(--accent-color);
+    font-size: 0.75em;
+}
+
+/* kbd: 键盘按键样式 */
+kbd {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: var(--primary-color);
+    display: inline-block;
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.2em 0.5em;
+    white-space: nowrap;
+}
+
+/* 代码块光标颜色 */
+.mac-os #write {
+    caret-color: var(--primary-color);
+}
+
+/* =========================================================
+   表格选择器
+   ========================================================= */
+
+/* table: 表格样式 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* th: 表头 */
+table th {
+    background: #eff6ff;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-family: "PT Serif", serif;
+    padding: 0.8em 1em;
+    border-bottom: 2px solid var(--primary-color);
+    text-align: left;
+}
+
+/* td: 表格单元格 */
+table td {
+    padding: 0.8em 1em;
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.3s ease;
+    vertical-align: top;
+}
+
+/* 表格行悬停效果 */
+table tr:hover td {
+    background: #f8fafc;
+}
+
+/* 奇数行背景 */
+table tr:nth-child(2n) {
+    background: #f8fafc;
+}
+
+/* 表格中的链接 */
+table a {
+    color: #74b9ff;
+    border-bottom: none;
+}
+
+table a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.6);
+}
+
+/* =========================================================
+   分隔线选择器
+   ========================================================= */
+
+/* hr: 分隔线 */
+hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--accent-color),
+        var(--primary-color),
+        var(--accent-color),
+        transparent);
+    margin: 2em 0;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+/* 分隔线发光效果 */
+hr::after {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 215, 0, 0.3),
+        transparent);
+    margin-top: -3px;
+}
+
+/* =========================================================
+   任务列表选择器
+   ========================================================= */
+
+/* .md-task-list-item: 任务列表项 */
+.md-task-list-item {
+    padding-left: 2em;
+    position: relative;
+    list-style: none;
+}
+
+/* .md-task-list-item > input: 复选框样式 */
+.md-task-list-item > input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    margin-left: -2em;
+    margin-right: 0.5em;
+    margin-top: 0.3em;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* 复选框悬停效果 */
+.md-task-list-item > input:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+/* 复选框选中状态 */
+.md-task-list-item > input:checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+/* 复选框选中后的勾号 */
+.md-task-list-item > input:checked::after {
+    content: "✓";
+    color: #0a0e27;
+    font-size: 0.7em;
+    font-weight: bold;
+    position: absolute;
+    left: -1.5em;
+    top: 0.4em;
+    margin-left: 0.25em;
+}
+
+/* =========================================================
+   图片选择器
+   ========================================================= */
+
+/* .md-image: 图片样式 */
+.md-image > img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.4);
+    margin: 1.5em auto;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* 图片悬停效果 */
+.md-image > img:hover {
+    box-shadow: 0 0 30px rgba(155, 89, 182, 0.6);
+    border-color: var(--primary-color);
+}
+
+/* .md-meta: 图片元数据 */
+.md-image > .md-meta {
+    color: #b2bec3;
+    font-size: 0.8em;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+/* =========================================================
+   数学公式选择器
+   ========================================================= */
+
+/* .md-inline-math: 行内数学公式 */
+.md-inline-math script {
+    color: #81b1db;
+    font-size: 1.1em;
+}
+
+/* .md-mathjax-midline: 数学公式分隔线 */
+.md-mathjax-midline {
+    background: rgba(155, 89, 182, 0.2);
+    border-bottom: none;
+}
+
+/* =========================================================
+   目录和导航选择器
+   ========================================================= */
+
+/* .md-toc: 目录容器 */
+.md-toc {
+    margin-top: 20px;
+    padding-bottom: 20px;
+    border: 1px solid rgba(155, 89, 182, 0.3);
+    border-radius: 8px;
+    padding: 1.5em;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* .md-toc-item: 目录项 */
+.md-toc-item {
+    color: #a8c2dc;
+    padding: 0.3em 0.5em;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.md-toc-item:hover {
+    color: var(--primary-color);
+    background: rgba(155, 89, 182, 0.2);
+    text-decoration: none;
+}
+
+/* #write div.md-toc-tooltip: 目录提示 */
+#write div.md-toc-tooltip {
+    background-color: rgba(10, 14, 39, 0.95);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+}
+
+/* #toc-dropmenu: 目录下拉菜单 */
+#toc-dropmenu {
+    background: rgba(10, 14, 39, 0.95);
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+    border-radius: 8px;
+}
+
+/* #toc-dropmenu .divider: 分隔线 */
+#toc-dropmenu .divider {
+    background-color: rgba(155, 89, 182, 0.5);
+    height: 1px;
+    margin: 0.5em 0;
+}
+
+/* =========================================================
+   侧边栏和 UI 元素选择器
+   ========================================================= */
+
+/* #typora-sidebar: 侧边栏 */
+#typora-sidebar {
+    background: var(--side-bar-bg-color);
+    border-right: 1px solid rgba(155, 89, 182, 0.3);
+    box-shadow: none;
+}
+
+/* .sidebar-tabs: 侧边栏标签 */
+.sidebar-tabs {
+    border-bottom: 1px solid rgba(155, 89, 182, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* .outline-item: 大纲项目 */
+.outline-item {
+    transition: all 0.2s ease;
+}
+
+.outline-item:hover {
+    background: rgba(155, 89, 182, 0.3);
+    color: var(--primary-color);
+}
+
+/* .outline-expander: 大纲展开器 */
+.outline-expander::before {
+    top: 2px;
+    color: var(--accent-color);
+}
+
+/* .file-list-item: 文件列表项 */
+.file-list-item {
+    border-bottom: none;
+    transition: all 0.2s ease;
+}
+
+.file-list-item:hover {
+    background: rgba(155, 89, 182, 0.2);
+    color: var(--primary-color);
+}
+
+/* .file-list-item.active: 激活的文件列表项 */
+.file-list-item.active,
+.file-library-node.active > .file-node-content {
+    background: var(--active-file-bg-color);
+    color: var(--active-file-text-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+/* .file-node-icon: 文件节点图标 */
+.file-node-icon,
+.file-node-open-state {
+    color: var(--accent-color);
+    opacity: 0.7;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state {
+    visibility: visible;
+    opacity: 1;
+    color: var(--primary-color);
+}
+
+/* =========================================================
+   弹窗和对话框选择器
+   ========================================================= */
+
+/* .modal-content: 模态框内容 */
+.modal-content {
+    background: rgba(10, 14, 39, 0.95);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(155, 89, 182, 0.5);
+}
+
+/* .modal-title: 模态框标题 */
+.modal-title {
+    color: var(--primary-color);
+    font-family: "PT Serif", serif;
+}
+
+/* .modal-header: 模态框头部 */
+.modal-header {
+    border-bottom: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+/* .modal-footer: 模态框底部 */
+.modal-footer {
+    border-top: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+/* .btn-default: 默认按钮 */
+.btn-default {
+    background: rgba(155, 89, 182, 0.2);
+    border: 1px solid var(--accent-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.btn-default:hover {
+    background: var(--accent-color);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+}
+
+/* .btn-primary: 主要按钮 */
+.btn-primary {
+    background: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* =========================================================
+   聚焦模式选择器
+   ========================================================= */
+
+/* .on-focus-mode: 聚焦模式下的样式 */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: #5d6d7e !important;
+    opacity: 0.4;
+}
+
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) img,
+.on-focus-mode .md-task-list-item:not(.md-focus-container) > input {
+    opacity: 0.4;
+}
+
+.on-focus-mode li[cid]:not(.md-focus-container) {
+    color: #5d6d7e;
+}
+
+.on-focus-mode .md-focus,
+.on-focus-mode .md-focus-container {
+    color: var(--text-color) !important;
+    opacity: 1;
+}
+
+.on-focus-mode #typora-source .CodeMirror-code > *:not(.CodeMirror-activeline) * {
+    color: #5d6d7e !important;
+}
+
+/* =========================================================
+   特殊效果选择器
+   ========================================================= */
+
+/* ::selection: 文本选择效果 */
+::selection,
+*.in-text-selection {
+    background: var(--select-text-bg-color);
+    color: #fff;
+    text-shadow: none;
+}
+
+/* ::-moz-selection: Firefox 文本选择效果 */
+::-moz-selection {
+    background: var(--select-text-bg-color);
+    color: #fff;
+    text-shadow: none;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+::-webkit-scrollbar-corner {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* .md-comment: Markdown 注释 */
+.md-comment {
+    color: #5a95e3;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* .md-tag: 标签样式 */
+.md-tag {
+    color: var(--accent-color);
+    opacity: 0.8;
+    background: rgba(155, 89, 182, 0.1);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+}
+
+/* .md-expand: 展开/折叠按钮 */
+.md-expand .md-meta {
+    color: var(--accent-color);
+}
+
+/* =========================================================
+   打印样式
+   ========================================================= */
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    #write {
+        background: #fff;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+
+    /* 打印时的代码块样式 */
+    pre.md-fences {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+    }
+}
+
+/* =========================================================
+   快速打开对话框
+   ========================================================= */
+
+/* #typora-quick-open: 快速打开对话框 */
+#typora-quick-open {
+    background: rgba(10, 14, 39, 0.95);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(155, 89, 182, 0.5);
+}
+
+#typora-quick-open input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(155, 89, 182, 0.5);
+    color: var(--text-color);
+}
+
+#typora-quick-open input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* .typora-quick-open-item: 快速打开项目 */
+.typora-quick-open-item {
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 4px;
+    margin: 0.2em 0.5em;
+    transition: all 0.2s ease;
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+/* =========================================================
+   搜索面板
+   ========================================================= */
+
+/* #md-searchpanel: 搜索面板 */
+#md-searchpanel {
+    border-bottom: 1px dashed rgba(155, 89, 182, 0.5);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+#md-searchpanel input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(155, 89, 182, 0.5);
+    color: var(--text-color);
+}
+
+#md-searchpanel input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* .md-search-hit: 搜索匹配项 */
+.md-search-hit {
+    background: rgba(199, 140, 60, 0.5);
+    color: #eee;
+    border-radius: 2px;
+    padding: 0 0.1em;
+}
+
+/* =========================================================
+   警告框样式
+   ========================================================= */
+
+/* 注意框 */
+.md-alert-text-note {
+    color: #74b9ff;
+    font-weight: bold;
+}
+
+/* 重要框 */
+.md-alert-text-important {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* 警告框 */
+.md-alert-text-warning {
+    color: #fdcb6e;
+    font-weight: bold;
+}
+
+/* =========================================================
+   主题完成标记
+   ========================================================= */
+
+/* 主题魔法定义 - 创建独特的西幻氛围 */
+#write {
+    /* 神秘光晕效果 */
+    position: relative;
+}
+
+/* 添加主题特有的魔法光晕 */
+#write .magic-glow {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(45deg,
+        transparent 30%,
+        rgba(59, 130, 246, 0.05) 50%,
+        transparent 70%);
+    border-radius: 8px;
+    pointer-events: none;
+    animation: magicPulse 6s ease-in-out infinite;
+    z-index: 0;
+}
+
+/* 魔法脉冲动画 */
+@keyframes magicPulse {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(1.01);
+    }
+}
+
+/* 标题魔法效果 */
+h1, h2 {
+    position: relative;
+}
+
+h1::after,
+h2::after {
+    content: "◆";
+    position: absolute;
+    right: -1.5em;
+    top: 0;
+    color: var(--primary-color);
+    font-size: 0.5em;
+    opacity: 0.3;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1) rotate(45deg);
+    }
+}
+
+/* === Chronomancer Theme - 西幻风格时空主题 (浅色版) === */
+/* === 主题特色：柔和蓝白、优雅装饰、newsprint风格 === */
+/* === 字体：PT Serif (纯衬线字体) === */
+
+/* =========================================================
+   装饰元素和花边效果
+   ========================================================= */
+
+/* 为H1添加装饰性顶部边框 */
+#write > h1:first-child {
+    margin-top: 1.5em;
+    padding-top: 1.5em;
+    border-top: 3px solid var(--primary-color);
+}
+
+/* 为H1添加装饰性背景图案 */
+#write > h1::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--primary-color),
+        transparent);
+}
+
+/* 为blockquote添加装饰性引号 */
+blockquote::before {
+    content: "❝";
+    font-family: Georgia, serif;
+    font-size: 3em;
+    color: var(--primary-color);
+    position: absolute;
+    left: -0.5em;
+    top: -0.3em;
+    opacity: 0.2;
+    line-height: 1;
+}
+
+/* 为代码块添加装饰性标签角 */
+pre.md-fences::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    border-top: 3px solid var(--primary-color);
+    border-right: 3px solid var(--primary-color);
+    border-radius: 0 0 0 10px;
+}
+
+/* 为表格添加装饰性边框 */
+table::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg,
+        var(--primary-color),
+        var(--accent-color),
+        var(--primary-color));
+    border-radius: 8px 8px 0 0;
+}
+
+/* 为分隔线添加装饰性图案 */
+hr::before {
+    content: "⚭";
+    display: block;
+    text-align: center;
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-bottom: -1.5em;
+    background: var(--bg-color);
+    padding: 0 1em;
+    position: relative;
+    top: -0.8em;
+    opacity: 0.5;
+}
+
+/* 为列表添加装饰性项目符号 */
+ul li {
+    padding-left: 1em;
+    position: relative;
+}
+
+ul li::after {
+    content: "";
+    position: absolute;
+    left: -2em;
+    top: 0.8em;
+    width: 0.3em;
+    height: 0.3em;
+    background: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+/* 为侧边栏添加装饰性边框 */
+#typora-sidebar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg,
+        transparent,
+        var(--primary-color),
+        transparent);
+    opacity: 0.3;
+}
+
+/* 为按钮添加装饰性边框 */
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg,
+        var(--primary-color),
+        var(--accent-color),
+        var(--primary-color));
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+    opacity: 0.2;
+}
+
+/* 为输入框添加装饰性聚焦效果 */
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 为链接添加装饰性下划线动画 */
+a::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* 左上角装饰 */
+#write::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 130px; /* 增大尺寸 */
+    height: 130px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/corner-decoration1.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* 右下角装饰 */
+#write::after {
+    content: "";
+    position: absolute;
+    bottom: 10px; /* 改为右下角 */
+    right: 10px;
+    width: 130px; /* 增大尺寸 */
+    height: 130px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/corner-decoration2.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+}
+/* =========================================================
+   毛玻璃效果
+   ========================================================= */
+
+/* 写作区域毛玻璃效果 */
+#write {
+    backdrop-filter: blur(10px); /* 毛玻璃模糊效果 */
+    -webkit-backdrop-filter: blur(10px); /* Safari 支持 */
+    background-color: rgba(255, 255, 255, 0.7); /* 更透明的背景 */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* 半透明边框 */
+    box-shadow:
+        0 4px 20px rgba(59, 130, 246, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.5); /* 内部发光 */
+}
+
+/* 代码块毛玻璃效果 */
+pre.md-fences {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* 引用块毛玻璃效果 */
+blockquote {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.05);
+}
+
+/* 表格毛玻璃效果 */
+table {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   动态效果和动画
+   ========================================================= */
+
+/* 悬停时的动态效果 - 移除#write:hover，避免影响文本显示 */
+/* h1:hover, h2:hover { */
+/*     text-shadow: 0 0 20px rgba(59, 130, 246, 0.3); */
+/*     transition: all 0.3s ease; */
+/* } */
+
+/* 链接悬停动画 */
+a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+a::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--primary-color),
+        transparent);
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* 列表项悬停效果 */
+ul li:hover, ol li:hover {
+    background: rgba(59, 130, 246, 0.05);
+    border-radius: 4px;
+    padding-left: 1.5em;
+    transition: all 0.3s ease;
+}
+
+ul li:hover::before {
+    transform: scale(1.2) rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+/* 表格行悬停动画 */
+table tr {
+    transition: all 0.3s ease;
+}
+
+table tr:hover td {
+    background: rgba(59, 130, 246, 0.08);
+    transform: scale(1.01);
+}
+
+/* 按钮悬停效果 */
+.btn-primary:hover, .btn-default:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* 代码块悬停效果 */
+pre.md-fences:hover {
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.15),
+        inset 0 0 15px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* 装饰元素脉冲动画 */
+#write::before, #write::after {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* 动画关键帧 */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+        opacity: 0.8;
+    }
+}
+
+/* 渐变流动动画 */
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 旋转星星动画 */
+@keyframes rotateStar {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* 波浪动画 */
+@keyframes waveMove {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+/* =========================================================
+   SVG 装饰元素
+   ========================================================= */
+
+/* 花卉角落装饰 */
+#write .floral-decoration {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/floral-corner.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    animation: rotateStar 20s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.floral-top-left { top: 10px; left: 10px; }
+.floral-bottom-right { bottom: 10px; right: 10px; transform: rotate(180deg); }
+/* 减少花卉装饰数量，避免过多装饰 */
+
+/* 优雅边框装饰 */
+#write .elegant-border-top,
+#write .elegant-border-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 10px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/elegant-border.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.elegant-border-top { top: 0; }
+.elegant-border-bottom { bottom: 0; }
+
+/* 星星装饰 */
+#write .sparkle-decoration {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/sparkle-star.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: rotateStar 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle-1 { top: 15px; left: 20%; }
+.sparkle-2 { bottom: 20px; right: 15%; animation-delay: 3s; }
+/* 减少星星装饰数量，避免过多装饰 */
+
+/* 波浪装饰 */
+#write .wave-decoration {
+    position: absolute;
+    width: 100px;
+    height: 15px;
+    background-image: url('file:///Users/daixia/Library/Application%20Support/abnerworks.Typora/themes/chronomancer/decorations/wave-pattern.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: waveMove 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+}
+
+.wave-top { top: 5px; left: 50%; transform: translateX(-50%); }
+.wave-bottom { bottom: 5px; left: 50%; transform: translateX(-50%); animation-delay: 2s; }
+
+/* =========================================================
+   装饰性边框效果
+   ========================================================= */
+
+/* 双线边框 */
+.decorative-border-double {
+    border: 3px double var(--primary-color);
+    border-radius: 8px;
+    padding: 1.5em;
+    margin: 1.5em 0;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+    position: relative;
+}
+
+/* 渐变边框 */
+.decorative-border-gradient {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 1em;
+    margin: 1em 0;
+    background: linear-gradient(var(--bg-color), var(--bg-color)) padding-box,
+                linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color)) border-box;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15);
+}
+
+/* 虚线边框 */
+.decorative-border-dashed {
+    border: 2px dashed var(--accent-color);
+    border-radius: 8px;
+    padding: 1.2em;
+    margin: 1.2em 0;
+    position: relative;
+}
+
+.decorative-border-dashed::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    opacity: 0.3;
+}
+
+/* 点状边框 */
+.decorative-border-dotted {
+    border: 2px dotted var(--primary-color);
+    border-radius: 8px;
+    padding: 1em;
+    margin: 1em 0;
+    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.05);
+}
+
+/* 角落装饰边框 */
+.decorative-border-cornered {
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 1.5em;
+    margin: 1.5em 0;
+    position: relative;
+}
+
+.decorative-border-cornered::before,
+.decorative-border-cornered::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    opacity: 0.6;
+}
+
+.decorative-border-cornered::before {
+    top: -6px;
+    left: -6px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 4px 0 0 0;
+}
+
+.decorative-border-cornered::after {
+    bottom: -6px;
+    right: -6px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 4px 0;
+}
+
+/* 渐变发光边框 */
+.decorative-border-glow {
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 1.5em;
+    margin: 1.5em 0;
+    box-shadow:
+        0 0 5px rgba(59, 130, 246, 0.3),
+        0 0 10px rgba(59, 130, 246, 0.2),
+        0 0 20px rgba(59, 130, 246, 0.1);
+    animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 5px rgba(59, 130, 246, 0.3),
+            0 0 10px rgba(59, 130, 246, 0.2),
+            0 0 20px rgba(59, 130, 246, 0.1);
+    }
+    50% {
+        box-shadow:
+            0 0 8px rgba(99, 102, 241, 0.4),
+            0 0 15px rgba(99, 102, 241, 0.3),
+            0 0 25px rgba(99, 102, 241, 0.2);
+    }
+}
+
+/* =========================================================
+   特殊效果类（可在 Markdown 中使用）
+   ========================================================= */
+
+/* 毛玻璃卡片 */
+.glass-card {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 1.5em;
+    margin: 1.5em 0;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* 动态渐变背景 */
+.animated-gradient {
+    background: linear-gradient(-45deg, var(--primary-color), var(--accent-color), var(--primary-color));
+    background-size: 400% 400%;
+    animation: gradientFlow 8s ease infinite;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* 浮动效果 */
+.floating-element {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* 旋转效果 */
+.rotating-element {
+    animation: rotateStar 10s linear infinite;
+}
+
+/* 脉冲效果 */
+.pulsing-element {
+    animation: borderGlow 2s ease-in-out infinite;
+}
+</style>
+<style type='text/css'  id="style-mathjax">
+mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] > svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+mjx-assistive-mml {
+  position: absolute !important;
+  top: 0px;
+  left: 0px;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 1px 0px 0px 0px !important;
+  border: 0px !important;
+  display: block !important;
+  width: auto !important;
+  overflow: hidden !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+mjx-assistive-mml[display="block"] {
+  width: 100% !important;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][display="true"][width="full"] {
+  display: flex;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line], svg[data-table] > g > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame], svg[data-table] > g > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed, svg[data-table] > g > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted, svg[data-table] > g > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > g > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+mjx-container[jax="SVG2"] path[data-c], mjx-container[jax="SVG2"] use[data-c] {
+  stroke-width: 3;
+}
+
+g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}
+
+.MathJax g[data-mml-node="xypic"] path {
+  stroke-width: inherit;
+}
+</style>
+<style type='text/css'  id="style-mathjax-ni">mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+							stroke-width: 0;
+						}</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+<style type='text/css'  id="style-mac-print"> @media print { @page {margin: 0 0 0 0;} body.typora-export {padding-left: 0; padding-right: 0;} #write {padding:0;}}</style>
+
+<title>西方哲学史</title>
+</head>
+<body class='typora-export'><div class='typora-export-content'>
+<div id='write'  class=''><h1 id='西方哲学史'><span>西方哲学史</span></h1><h2 id='课程要求'><span>课程要求</span></h2><h3 id='考试要求'><span>考试要求：</span></h3><ol start='' ><li><p><span>第16节课公布7-8个题目，选择一个题目，当场开卷（禁止使用电子产品）写一篇小作文</span></p></li><li><p><span>这些题目与课上讲的内容其实关联不是很大，联系比较松散，听课是潜移默化地影响，考试和内容没有直接关联</span></p></li></ol><p><strong><span>课程不是在教知识，而是再教授一个思维方式：反思性的、批判性的思维方式</span></strong></p><h2 id='lecture1'><span>Lecture1</span></h2><h3 id='哲学是什么'><span>哲学是什么？</span></h3><p><span>#</span><u><span>哲学是什么哲学家自己都没搞懂</span></u><span>#</span></p><p><span>每一个哲学家对哲学的理解都天差地别：</span></p><p><span>哲学家门每个人都在搞哲学然后相互否定（“非常中二啊”）</span></p><p><span>哲学家的贡献和影响力没有办法用一个评估的函数去量化</span></p><h4 id='词源分析一个公认的维度的定义'><span>词源分析（一个公认的维度的定义）</span></h4><ul><li><p><span>“哲学”源于希腊语，由philein和sophia组合而成，意思是“爱-智慧”</span></p></li><li><p><span>“智慧”是指宇宙自然最深邃，最根本的奥秘，标志一个至高无上、永恒无限的理想境界</span></p></li><li><p><span>“爱”是一种平和的、理性的爱，不是欲望的“爱”</span></p></li></ul><p><strong><span>现代自然有很多人颠覆这种关系，课程内容讲的不是所有人都公认的东西</span></strong></p><blockquote><p><span>智慧这个词太伟大了，它只适合神而不适合人，我们人只能爱智慧 ——柏拉图</span></p></blockquote><p><span>funny fact：柏拉图经常借苏格拉底之口表达自己的观点</span></p><blockquote><p><span>我爱吾师，吾更爱真理 ——亚里士多德</span></p></blockquote><p><span>problem：为什么所有留名的哲学家家都认为自己是对的，其他人都是瞎扯淡呢？有什么本质原理吗？</span></p><blockquote><p><span>真正意义上的智慧和通常意义上的知识是不同的；知识或者科学知识是我们认识世界、改造世界的工具和手段，他们通常具有功利性和有用性、而人追求智慧和热爱智慧却没有别的目的，只是为了智慧本身。</span></p><p><span>虽然一切科学都比哲学更有用，都是唯有哲学是真正自由的学问。 ——亚里士多德</span></p><p><span>目的比手段更重要。 ——亚里士多德</span></p></blockquote><p><span>亚里士多德认为，其他学科的内容都是其目的的努力（约束）</span></p><p><span>而哲学不会被目的约束，其为真正自由的学科</span></p><ul><li><p><span>不为了某个目的做事情，是最开心的</span></p></li><li><p><span>请不要完全进入&lt;为了某个目的而去做事情&gt;的状态，真正热爱这个事情本身，但是有些事情的乐趣不能支持这么久（满足后就感觉无聊了）</span></p></li><li><p><span>请找到真正让你热爱的事情。</span></p></li></ul><h4 id='产生哲学的三个条件'><span>产生哲学的三个条件</span></h4><ul><li><p><span>诧异（起因）</span></p></li><li><p><span>闲暇（条件）</span></p></li><li><p><span>自由</span></p></li></ul><p><span>		</span><span>——亚里士多德</span></p><p><span>莱布尼兹对诧异的解释：</span></p><p><span>诧异的内容：这个世界竟然有东西，而不是什么都没有？？？</span></p><p><span>最根本的好奇：为什么这个世界上有东西？</span></p><p><span>为什么有东西是有这个东西而不是那个东西？</span></p><p><span>闲暇：物质条件</span></p><p><span>哲学会检验任何一个东西的前提</span></p><h5 id='对学到的哲学内容有自己的思考建立自己的世界观'><span>对学到的哲学内容有自己的思考，建立自己的世界观</span></h5><h3 id='哲学问题'><span>哲学问题</span></h3><ul><li><p><span>古希腊哲学家通过问问题来进行中哲学实践，大概科可以归为三类：</span></p><ul><li><p><span>形而上学、元物理（metaphysics）——有关世界的本质和真理的问题</span></p></li><li><p><span>知识（认识）论（Epistemology）——有关我们如何知道或认识真理的问题</span></p></li><li><p><span>伦理学——有关生命意义与道德实践的问题</span></p></li></ul></li></ul><p><span>内容、途径、实践</span></p><blockquote><p><span>funny fact:亚里士多德讲metaphysics放在物理学后面，所以meta由“后”派生出了哲学的“超越的概念”</span></p></blockquote><p><span>其实很多哲学家都把形而上学当做贬义词用，即批判前人思想都是不批判哲学（因为自己要搞哲学），所以把前人思想打包封装称为“形而上学”</span></p><ul><li><p><span>平庸原则：我们很平庸。</span></p></li><li><p><span>外星人的存在是平庸原则的推理</span></p></li><li><p><span>神秘论证：比我们牛逼的人存在-&gt;他们对知识的理解不比我们深吗？-&gt; 为什么他们不能理解</span></p></li></ul><h2 id='lecture2'><span>Lecture2</span></h2><h3 id='康德'><span>康德</span></h3><blockquote><p><span>理性不仅要批判其他东西，理性也要批判它本身</span></p></blockquote><ul><li><p><span>理性的限度在哪里？</span></p></li><li><p><span>我们没有办法从理性的角度证明自由意志的存在</span></p></li><li><p><span>但是我们也没有办法去证伪它</span></p></li><li><p><span>所以，为了我们的伦理学实践，我们应该悬置它</span></p></li><li><p><strong><span>自由意志是道德和伦理学的前置</span></strong><span>，但是我们没有办法用理性的方式证明他</span></p></li><li><p><span>我们受自然现象影响的世界定义为</span><strong><span>现象界</span></strong><span>，利用外因（因果推断判断行为）</span></p></li><li><p><span>我们认为我们的人还有一个本体界，本体界是存在自由意志的</span></p></li><li><p><span>一般来说我们不会完全在现象界考虑个人（这样子道德没有意义了）</span></p></li><li><p><span>我们一般在现象界考虑民族</span></p></li><li><p><span>《实践理性批判》</span></p></li><li><p><span>我们肯定不希望有人不道德的人幸福</span></p></li><li><p><span>核心矛盾：</span><strong><span>德福不一致</span></strong></p><ul><li><p><span>践行道德的目的性</span></p></li><li><p><span>我们必须期望我们的未来是好的</span></p></li><li><p><span>传统社会用宗教解决问题</span></p></li></ul></li><li><p><span>《纯粹理性限度内的宗教》</span></p></li><li><p><span>思想实验：哲学僵尸</span></p><ul><li><p><span>现象界与正常人没有区别</span></p></li><li><p><span>没有对外界的感知</span></p></li><li><p><span>AI也许会实现这种（？）llm学习了浮在语言学上的现象，但是真的学习了意识吗（？）</span></p></li></ul></li><li><p><span>意识到底有什么呢？</span></p></li><li><p><span>现象张成的现实到底需要不需要意识呢？</span></p></li></ul><blockquote><p><span>我是凭借存在本身才存在的存在者</span></p></blockquote><ul><li><p><span>哲学划了一条线：人是能对存在本身进行发问的存在者</span></p></li></ul><h2 id='lecture3'><span>Lecture3</span></h2><h3 id='古希腊哲学'><span>古希腊哲学</span></h3><h4 id='轴心时代'><span>轴心时代</span></h4><ul><li><p><span>雅思贝尔斯提出约在公元前800年至好、公元前200年之间为人类精神的轴心时代</span></p><ul><li><p><span>中国：百家争鸣</span></p></li><li><p><span>印度：《奥义书》，佛教</span></p></li><li><p><span>希腊：哲学</span></p></li></ul></li><li><p><span>轴心时代之前，人们是以一种非理性的形式去建模和解释这个世界</span></p></li><li><p><span>轴心时代之后，理性进入了人类建模和解释世界的范畴中</span></p></li></ul><h4 id='古希腊哲学的地位'><span>古希腊哲学的地位</span></h4><ol start='' ><li><p><span>希腊哲学奠定了一切后来的西方思想体系基础</span></p></li><li><p><span>希腊哲学几乎提出和提供了两千年来欧洲文明所探索的所有的问题和答案</span></p></li><li><p><span>希腊哲学提供了人类思想从神话式的原始形式演进到复杂多样的体系的一个最好的例证</span></p></li></ol><h4 id='古希腊哲学的特质'><span>古希腊哲学的特质</span></h4><ol start='' ><li><p><span>非宗教的精神</span></p></li><li><p><span>思辨精神：实质是只想不动</span></p></li></ol><h3 id='第一章苏格拉底前的时代'><span>第一章：苏格拉底前的时代</span></h3><h4 id='持存的事物---超脱系统的永燃元火'><span>持存的事物—超脱系统的永燃元火</span></h4><p><span>这是对于整个西方哲学而言，最重要的问题</span></p><ul><li><p><span>变化一定涉及到从</span><strong><span>存在</span></strong><span>到</span><strong><span>不存在</span></strong><span>的转变</span></p></li><li><p><span>这种转变不限于事物，也包含了事物的属性</span></p></li></ul><h5 id='泰勒斯'><span>泰勒斯</span></h5><p><span>世界上第一个哲学家</span></p><ul><li><p><span>事物的表征可以用二元的</span><em><span>bool</span></em></p></li><li><p><span>一切存在都是偶然</span></p></li><li><p><span>有可能有一瞬间所有的事物都不存在了</span></p></li><li><p><span>既然存在是相对和临时的，那一定存在有static的东西</span></p></li><li><p><strong><span>哲学观念：水是万物的本源</span></strong></p></li><li><p><span>意义：提出了第一个哲学问题并开创了哲学的探究方式</span></p></li></ul><p><strong><span>水是万物的本源不重要，而是什么是万物的本源重要</span></strong></p><p><strong><span>寻找事物的基本因，西方还原论的开创（基本粒子，向量空间分解等等自然科学思维范式的开端）</span></strong></p><h5 id='阿那克西曼德'><span>阿那克西曼德</span></h5><ul><li><p><span>认为事物的本源是“无定”</span></p></li><li><p><span>我们定义事物：外延定义、约束定义，我们通过约束来定义一个事物</span></p></li><li><p><span>而万物的本源是无定，即没有定义</span></p></li><li><p><span>事物存在是定义的过程</span></p></li><li><p><span>例如：在面向对象OOP中：</span></p><ul><li><p><span>对象实例化自一个类，类继承自某个父类，实现了很多接口</span></p></li><li><p><span>即对象的不同来自约束</span></p></li><li><p><span>这个类的本源就是无定，例如二进制状态空间，我们定义约束（范畴和态射）使得可以用OOP描述世界</span></p></li></ul></li><li><p><span>万物的生成是“无定”的分化（声明类，实例化），万物的消逝是“无定”的复原（垃圾回收，GC）</span></p></li></ul><h5 id='阿那克西米尼'><span>阿那克西米尼</span></h5><ul><li><p><span>认为“气”是世界的本源</span></p></li><li><p><span>认为有冷和热两种性质，与之对应的浓聚和稀疏两种运动，万物就是根据两种运动由气转换而成</span></p></li></ul><p><span>	</span><strong><span>他们都承认万物的运动变化，在对本原进行说明和规定上，在对本原和万物之间的生成和被生成的关系的说明上，他们之间存在着差别，而且这种差别体现了对一和对多的关系的认知在不断扩大和丰富</span></strong></p><p><span>对世界的认知很不一样，但是思考方式却是一样的：还原论</span></p><p><span>一个元素统一所有不同</span></p><h5 id='毕达哥拉斯'><span>毕达哥拉斯</span></h5><ul><li><p><span>数先于事物而存在，是构成事物的基本单位</span></p></li><li><p><span>一切事物的性质都是数的规律性</span></p></li><li><p><span>对数的理解孕育了重要哲学概念：“形式”，形式意味着限定，尤其通过数来体现</span></p><ul><li><p><span>现代物理学尝试建模和表征世界，最后系统的规律通过抽象和建模就会以数学的形式表征出来</span></p></li><li><p><span>如今的LLM通过学习语言和文本的规律，来预测下一个token，实现了对人文学科规律的学习，而深度学习本质上就是概率模型</span></p><ul><li><p><strong><span>理解世界的前提是有规律，而任何规律性的东西都可以建模为形式的数学</span></strong></p></li><li><p><strong><span>形式（结果）与建模（过程）是对有规律的内容的回归</span></strong></p></li><li><p><strong><span>事物处在约束之中，约束既是事物发展的规律</span></strong></p></li></ul></li></ul></li><li><p><span>数代表”形式“在质料上的作用，万物皆由数构成，音乐和医学是典型例证</span></p></li><li><p><code>ration</code><span>其实词根是</span><code>有比例的数</code><span>，一切自然数是通过有理数这样子运算和变化得来的</span></p></li></ul><h5 id='赫拉克利特'><span>赫拉克利特</span></h5><ul><li><p><span>认为</span><strong><span>火</span></strong><span>是世界的本源</span></p><ul><li><p><span>从质料来看：一切转换为火，火又转化为一切（火是系统本身不同状态的态射，是不同系统的约束与关系）</span></p></li><li><p><span>从形式上来看：万物就像一定分寸燃烧和熄灭的火的一样，有着永痕不变的原则</span></p></li><li><p><span>变化是永恒的</span></p></li><li><p><span>变换的原则（最高阶的约束）是不变的：逻格斯</span></p><ul><li><p><span>逻格斯（logos）：话语，说出的意思</span></p></li><li><p><strong><span>约束作用在形式上</span></strong></p></li></ul></li><li><p><span>下行：火-&gt;湿气-&gt;水-&gt;土</span></p></li><li><p><span>上行：土-&gt;水-&gt;生命</span></p></li><li><p><span>纷争恰恰是变化的本质</span></p><ul><li><p><span>对立面的冲突不是灾难，而是万物的永恒状态</span></p></li></ul></li><li><p><span>在“一”中，对立消融</span></p></li><li><p><span>这个世界有对立才能呈现出和谐的状态出来</span></p></li></ul></li><li><p><span>辩证法：我们不能两次踏进同一条河流</span></p></li><li><p><span>赫拉克利特之流：用于解释时空上持续变化的事物：</span></p><ul><li><p><span>计算机的数据流</span></p></li><li><p><span>电流密度场</span></p></li><li><p><span>流体场</span></p></li></ul></li><li><p><span>同一性（忒修斯之舟）的问题的解法：</span></p><ul><li><p><strong><span>连续</span></strong><span>构成了事物的同一性</span></p></li><li><p><strong><span>流</span></strong><span>构成了事物的</span><code>存在</code><span>划分</span></p></li><li><p><span>事物的单元由流构成</span></p></li><li><p><span>事物</span><strong><span>深拷贝</span></strong><span>会打断事物的连续性</span></p></li><li><p><span>需要定义自我的同一性才能定义</span><strong><span>流</span></strong><span>与流定义的</span><strong><span>同一</span></strong></p></li><li><p><span>抛开统一性讲变化，抛开系统讲态射都是不合理的</span></p></li><li><p><span>从“多”到“一”</span></p></li><li><p><span>火本身就展示了变化的过程</span></p></li></ul></li><li><p><span>PS：我们对哲学黑话要感到敏感，黑话与平时的语义不同：</span></p><ul><li><p><span>各种元素</span></p></li><li><p><span>存在</span></p></li></ul></li><li><p><span>逻格斯：logos</span></p><ul><li><p><span>逻格斯（理性、会说话）的动物：</span></p><ul><li><p><span>人的语言可以分环勾连：我们的语言（发音和写字的符号）可以无限组合</span></p><ul><li><p><span>离散叙事：非连续的，碎片式地传输信息</span></p></li><li><p><span>信息之间可以建立起关联</span></p></li><li><p><strong><span>人类的语言是无限可能的，存在无限的迭代</span></strong></p></li><li><p><span>有限符号的无限组合</span></p></li><li><p><span>人类的语言的存在代表人类可以建模这个事物（没有概念就没有办法建模）</span></p></li><li><p><span>语言本身是对我们脑海中的一个概念的表述，我们划分这个世界的方式源自于我们语言中的概念</span></p></li><li><p><span>不同人的语言会影响他的世界观</span></p></li><li><p><span>语言是流式的，对某个概念的建模，语言使得我们可以建模和分类</span></p></li></ul></li><li><p><span>我们的语言（本身）：我们的语言具有各种谓词、逻辑关系、可以表示知识，建模和表征复杂的系统</span></p></li></ul></li></ul></li></ul><p><span>  科幻电影《降临》：</span></p><p><span>  ​</span><span>	</span><span>语言决定了我们的认知和对系统的建模</span></p><p><span>  ​</span><span>	</span><strong><span>好的科幻作品是对一个科学和哲学概念的大型思想实验</span></strong></p><p><span>  怀疑：语言是不是只是对系统和知识的产生式表示，逻辑命题和谓词，但是除了逻辑我们还有形象思维口牙</span></p><ul><li><p><span>变化并非混乱无序，而是受神的普遍理性支配。</span></p></li><li><p><span>赫拉克利特的泛神论：火=1=神，</span><strong><span>神就是这个世界本身，每个事物都是这个世界的一部分</span></strong></p></li><li><p><span>世界万物的变化符合某种规律，给人下定义：为什么人（无尾）和万物不一样</span></p><ul><li><p><span>人有语言</span></p></li><li><p><span>语言可以说出这些道理</span></p></li></ul></li><li><p><span>任何事物都在变化，变化符合某些规则：</span></p><ul><li><p><span>所有的生物都处于这些变化中，变换满足约束（规则）</span></p></li><li><p><span>但是人的语言具有多样性，具有分环勾连的无限性，人可以去建模和表述我们的世界，约束我们的约束</span></p></li><li><p><span>人可以利用和改造这些规律，在这个系统内部又可以超脱我们的系统</span></p></li></ul></li><li><p><span>局限性：如果灵魂和心智都是神的一部分，怎么解释傻逼？</span></p><ul><li><p><span>傻逼有一套自己的逻辑建模，无法接受变化</span></p></li><li><p><span>傻逼的知识库不会随着经验变化</span></p></li><li><p><span>问题：我们怎么判断谁是傻逼？</span></p></li></ul></li></ul><h4 id='银钥之门的恐惧---虚假的运动与多样性'><span>银钥之门的恐惧—虚假的运动与多样性</span></h4><h5 id='巴门尼德'><span>巴门尼德</span></h5><h6 id='语言的意向性'><span>语言的意向性</span></h6><p><span>  出发点：我们只能思考和言说存在的东西，不能言说不存在的东西</span></p><p><span>  语言本身可以脱离现实，但是想要脱离现实，必须有现实的依存</span></p><p><span>  我们必须拒绝“某物不存在”的主张</span></p><ul><li><p><span>三大前提：</span></p><ul><li><p><span>不存在变化</span></p></li><li><p><span>不存在多样性</span></p></li><li><p><span>“一”不可运动，必为完美球体</span></p></li></ul></li><li><p><span>宁相信逻辑脱离，而不信眼镜所见</span></p></li><li><p><span>古希腊对存在的宽泛定义：</span></p><ul><li><p><span>存在(being)就是</span><code>是</code><span>，</span><code>是</code><span>就是存在</span></p></li><li><p><span>系动词和存在本身是同一件时间事情</span></p></li></ul></li><li><p><code>S</code><span>是</span><code>p</code><span>，是本身就是链接主词和谓词间的一个系词</span></p></li><li><p><span>本源是(存在)</span></p></li><li><p><span>我们对某个事物</span><strong><span>进行一个规约</span></strong><span>的同时就已经让这个事物&lt;存在&gt;了</span></p></li><li><p><strong><span>存在</span></strong><span>是</span><strong><span>是</span></strong><span>（be动词就是存在）</span></p></li><li><p><span>本源是（是者/存在者）</span></p><ul><li><p><span>&lt;是&gt;本身比&lt;本源&gt;更加本质</span></p></li></ul></li><li><p><span>例子：</span></p><ul><li><p><span>在Haskell范畴里面（或者是Java的智能整型），对变量或者类型进行规约之后这个类型都是原生存在的，而不是动态开辟的内存空间或者状态变量</span></p></li></ul></li><li><p><span>巴门尼德对世界的建模：</span></p><ul><li><p><span>世界是一个完美的球，不存在变化</span></p></li><li><p><span>现象，表象都是这个静止的球的一个分量</span></p></li><li><p><span>所有的变化都是分量，是时间的错觉</span></p></li></ul></li><li><p><span>巴门尼德的推理：</span></p><ul><li><p><span>大前提：不矛盾律，非A和A不能同时存在</span></p></li><li><p><span>意见：对某个事情的建模，由建模得来，是每个人的自己的观点</span></p></li><li><p><span>真理：没有任何差异，绝对的，静止的</span></p></li><li><p><span>对变化的证伪：</span></p><ul><li><p><span>系统的变化：</span></p><ul><li><p><span>一个系统的变化必然伴随着状态的改变</span></p></li><li><p><span>状态的改变是一个</span></p></li></ul></li></ul></li></ul></li><li><p><span>状态的运动一定包含矛盾：</span></p><ul><li><p><span>一定包含某点存在到某点不存在</span></p></li><li><p><span>变化本身是由存在到不存在定义的</span></p></li><li><p><span>我们要说明一个运动的状态，一定要包含一个矛盾</span></p><ul><li><p><span>飞矢不动：</span></p><ul><li><p><span>我们将静止定义为：一个物体的空间位置与外延属性相等</span></p></li><li><p><span>而如果飞箭每一个时间帧都占据着一个空间位置，那不是说每一帧都是静止的吗？</span></p></li></ul></li><li><p><span>所以由不矛盾律（我们用理性的形式逻辑和还原论建模的世界的必然原则），我们必须承认运动这个概念的承接矛盾的</span></p></li><li><p><span>所以就有了希尔伯特空间对于柯西点列收敛的要求，以及</span><strong><span>极限的定义！！！！！</span></strong></p></li><li><p><span>极限定义这样奇怪的本质原因：我们要建模一个系统，及其运动属性，我们必须要承认</span><strong><span>矛盾</span></strong></p></li></ul></li><li><p><span>而这与形式逻辑的不矛盾律相矛盾，所以在形式逻辑的建模中，运动和多样必然是假象</span></p></li></ul></li><li><p><span>多样一定不存在：</span></p><ul><li><p><span>我们对一个对象的规约（定义一个类的过程），本身就假设了一些东西不存在</span></p></li><li><p><span>任何多样性的东西都可以用拔高系统的维度的方式来“收缴“其多样性</span></p></li></ul></li></ul><ul><li><p><span>巴门尼德方法论意义：相信逻辑推理，而不相信眼镜所见，理性才是人类的灵魂，西方理性主义的开端</span></p></li><li><p><span>对巴门尼德的反驳：</span></p><ul><li><p><strong><span>那么，信息呢？</span></strong><span>：系统的信息传递和信息交换无法建模成一个静态的过程，也无法建模成一个单一系统的过程</span></p></li><li><p><strong><span>那么，欺骗呢？</span></strong><span>：如果我被欺骗了，被欺骗的我也是这个世界的系统的部分</span></p><ul><li><p><span>如果世界的一切都是幻觉，为什么我们会感觉到运动这件事还会解释</span></p></li><li><p><span>信号的传递，信号的感知需要将一个系统从一个静止的高纬度的系统摘出来</span></p></li><li><p><span>因为我们的思维活动本身就包含了信息的交流，我们本身的思维活动是我们唯一可以把握的东西，而这个东西的存在必须要建模出</span><strong><span>信息传递和感知学习</span></strong><span>，所以我们在我们的建模中必须承认运动</span></p></li></ul></li><li><p><span>我思故我在：虚拟世界与下位世界论的反驳</span></p></li></ul></li><li><p><span>猜想：进化的本质是为了让我们活下来，而不是了解世界的真相</span></p><ul><li><p><span>推论：知道这个世界真相的生物活不下来，不知道的活的很好</span></p></li><li><p><span>结论：我们活的很好，所以我们不知道世界的真相，也无法知道</span></p></li></ul></li><li><p><em><strong><span>本体论</span></strong></em></p><ul><li><p><span>巴门尼德认为世界存在本体（本质）</span></p></li><li><p><span>即我们可以通过不断地对我们目前的系统进行还原（将系统的层级变得更加基础）</span></p></li><li><p><span>上层规约一定是可以实现的：</span></p><ul><li><p><span>虚方法一定可以被复写</span></p></li><li><p><span>接口一定可以被实现</span></p></li></ul></li><li><p><span>这种假设被称为本体论或者本质，是现代自然科学的基础</span></p></li></ul></li></ul><h5 id='芝诺'><span>芝诺</span></h5><ul><li><p><span>数学家和物理学家们最严厉的父亲</span></p></li><li><p><span>由形式逻辑的不矛盾律推出了很多对于连续和无穷的结论</span></p></li><li><p><span>运动场悖论：</span><mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="2.607ex" height="2.737ex" role="img" focusable="false" viewBox="0 -864.9 1152.2 1209.9" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.781ex;"><defs><path id="MJX-3-TEX-N-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path id="MJX-3-TEX-N-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path id="MJX-3-TEX-I-1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mfrac"><g data-mml-node="mn" transform="translate(399.3,394) scale(0.707)"><use data-c="31" xlink:href="#MJX-3-TEX-N-31"></use></g><g data-mml-node="msup" transform="translate(220,-345) scale(0.707)"><g data-mml-node="mn"><use data-c="32" xlink:href="#MJX-3-TEX-N-32"></use></g><g data-mml-node="TeXAtom" transform="translate(533,289) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><use data-c="1D45B" xlink:href="#MJX-3-TEX-I-1D45B"></use></g></g></g><rect width="912.2" height="60" x="120" y="220"></rect></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><msup><mn>2</mn><mrow data-mjx-texclass="ORD"><mi>n</mi></mrow></msup></mfrac></math></mjx-assistive-mml></mjx-container><script type="math/tex">\frac{1}{2^{n}}</script><span>的无穷级数</span></p></li><li><p><span>阿格硫斯追龟龟：</span></p></li><li><p><span>这些悖论其实在哲学上也没有得到解决</span></p></li><li><p><span>无穷小量的优0：对于无穷小量，牛顿莱布尼兹柯西这帮人建立的时候总是需要是0的时候认为它是0，不需要的时候认为他不是0，这显然是违背了不矛盾律（</span><strong><span>现代微积分必须承认矛盾</span></strong><span>），引发了分析严格化运动和第二次数学危机与</span><mjx-container class="MathJax" jax="SVG" style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="4.825ex" height="1.808ex" role="img" focusable="false" viewBox="0 -717 2132.4 799" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" style="vertical-align: -0.186ex;"><defs><path id="MJX-4-TEX-I-1D700" d="M190 -22Q124 -22 76 11T27 107Q27 174 97 232L107 239L99 248Q76 273 76 304Q76 364 144 408T290 452H302Q360 452 405 421Q428 405 428 392Q428 381 417 369T391 356Q382 356 371 365T338 383T283 392Q217 392 167 368T116 308Q116 289 133 272Q142 263 145 262T157 264Q188 278 238 278H243Q308 278 308 247Q308 206 223 206Q177 206 142 219L132 212Q68 169 68 112Q68 39 201 39Q253 39 286 49T328 72T345 94T362 105Q376 103 376 88Q376 79 365 62T334 26T275 -8T190 -22Z"></path><path id="MJX-4-TEX-N-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path id="MJX-4-TEX-I-1D6FF" d="M195 609Q195 656 227 686T302 717Q319 716 351 709T407 697T433 690Q451 682 451 662Q451 644 438 628T403 612Q382 612 348 641T288 671T249 657T235 628Q235 584 334 463Q401 379 401 292Q401 169 340 80T205 -10H198Q127 -10 83 36T36 153Q36 286 151 382Q191 413 252 434Q252 435 245 449T230 481T214 521T201 566T195 609ZM112 130Q112 83 136 55T204 27Q233 27 256 51T291 111T309 178T316 232Q316 267 309 298T295 344T269 400L259 396Q215 381 183 342T137 256T118 179T112 130Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><use data-c="1D700" xlink:href="#MJX-4-TEX-I-1D700"></use></g><g data-mml-node="mo" transform="translate(688.2,0)"><use data-c="2212" xlink:href="#MJX-4-TEX-N-2212"></use></g><g data-mml-node="mi" transform="translate(1688.4,0)"><use data-c="1D6FF" xlink:href="#MJX-4-TEX-I-1D6FF"></use></g></g></g></svg><mjx-assistive-mml unselectable="on" display="inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ε</mi><mo>−</mo><mi>δ</mi></math></mjx-assistive-mml></mjx-container><script type="math/tex">\varepsilon-\delta</script><span>语言</span></p><ul><li><p><span>所以真的超级丑！！这个定义！！真的钻了形式逻辑的空子！！！</span></p></li><li><p><span>强行用有着不矛盾律的形式逻辑解决了</span></p></li><li><p><span>就像是史矛革的死亡一样难以接受</span></p></li></ul></li><li><p><span>我们用数学分析语言的严格定义去重构了我们对一些事情的直观理解，才让形式逻辑的建模继续下去</span></p></li><li><p><span>芝诺并非否认运动本身，而是去证明</span><strong><span>形式逻辑（人类的理性？）无法建模运动</span></strong></p></li></ul><p>&nbsp;</p><h5 id='恩培多克勒'><span>恩培多克勒</span></h5><ul><li><p><span>四根（四元素）：土、气、水、火</span></p></li><li><p><span>爱和恨是推动变化的两种力量</span></p></li><li><p><span>存在是不可创造和不可毁灭的，但并非“一”而是多</span></p></li><li><p><span>同意巴门尼德：存在是不可创造、不可毁灭的</span></p></li><li><p><span>反对巴门尼德：存在并非“一”—运动现象太明显，不可否认</span></p></li><li><p><span>解决方案：存在不是一个，而是多个；这些“多”本身是永恒不变的</span></p><ul><li><p><span>更像是Haskell范畴了，承认多，但是认为多是本源</span></p></li><li><p><span>即一切对象不再是大对象的分量，而是大对象是一切本源的小对象的</span><strong><span>聚合</span></strong></p></li></ul></li><li><p><span>这种方案更像是等效的建模方式，逻辑上的等价和对偶，所以其实也没有咋解决这个问题</span></p><ul><li><p><strong><span>其实就是系统和对象谁是本源的问题</span></strong></p></li></ul></li><li><p><span>爱：使元素相互吸引，结合成具体形态</span></p></li><li><p><span>恨：使事物解体，导致事物解体</span></p></li><li><p><span>聚合和解体：系统的交换建立起不同系统之间的联系</span></p></li><li><p><span>将事物分为了物质（不动的基元对象）和对象之间的关系（爱/恨）</span></p></li></ul><h4 id='理性的二岔路口---对偶的逻格斯与努斯'><span>理性的二岔路口—对偶的逻格斯与努斯</span></h4><h5 id='阿那克萨戈拉'><span>阿那克萨戈拉</span></h5><ul><li><p><span>同意恩培多克勒：生灭 = 已有物质的混合与分离</span></p></li><li><p><span>反对恩培多克勒：爱和恨过于含混抽象了</span></p></li><li><p><span>世界结构精巧有趣-&gt;必定包含一个具有知识和力量的存在来组织物质世界</span></p></li><li><p><span>这一理性原则：努斯</span></p><ul><li><p><span>努斯是（原子的命题，公理，直觉把握，不可分的原子，基础的层级），在数理逻辑的等值演算和推演过程（一阶谓词系统）中无法表出（作为基础的，本质的，已知的东西存在）</span></p></li><li><p><span>努斯是另一种理性，与逻格斯是对偶的关系</span></p></li></ul></li><li><p><span>实在由物质和心灵两部分组成：</span></p><ul><li><p><span>物质：在努斯塑形之前，作为各种物质种子的混合体存在（各自感知的属性糊在一块的东西）</span></p></li><li><p><span>努斯：使得物质分离，卷入各自物质（所以位置由各自属性）</span></p></li></ul></li><li><p><span>其实是尝试对对象约束属性做一个还原（由于过于离谱了我们先不表，还原的魄力是很好的）</span></p></li><li><p><span>在对系统的建模中，我们会不断推演系统，使得系统被更加的实例化，具体化，我们会认为存在一个更本质和基础的东西会存在作为系统的原子对象和根本因（对于归因也是一样子的），所以牛顿在归因的过程中将本质的源动力定义为上帝</span></p></li></ul><h4 id='原子论者---演绎的起点与还原的终点'><span>原子论者—演绎的起点与还原的终点</span></h4><h5 id='德谟克利特'><span>德谟克利特</span></h5><ul><li><p><span>原子论是现代物理学的框架（还原的终点）</span></p></li><li><p><span>原子论者认为世界的本源是“原子”和“虚空”</span></p><ul><li><p><span>原子（atomon）：即绝对的充实，不可分的物质微粒。原子解释了事物的存在</span></p></li><li><p><span>虚空：即不充实，指空的空间，它对原子的存在而言是非存在的，但它是原子的活动场所，因此它同原子一样实在</span></p></li></ul></li></ul><p><span>PS：哲学是从上层去规约系统，科学是逐渐实现这个规约</span></p><ul><li><p><span>哲学可以说是“元物理”，可以在更上层对一些元概念进行推演</span></p></li><li><p><span>物理学的研究对象实际就是原子</span></p></li><li><p><span>原子的第一性质（对象性质）</span></p><ul><li><p><span>原子本身是不生不灭的，原子的结合使万物产生，原子的分离使物质消失</span></p></li><li><p><span>原子在数量上是无限的，但在性质上没有差别，仅在形状、大小和位置排列上有区别</span></p></li><li><p><span>计算机科学的“原子”是二进制数码（二进制状态空间），仅有不同</span></p></li></ul></li><li><p><span>原子的第二性质（规约性质）</span></p><ul><li><p><span>我们会结合自己的感受（这里又有观念分开了！）给原子规约一些性质</span></p></li><li><p><span>例如，光的颜色，气味，等等等等我们认为规定的属性是观念规约的</span></p></li><li><p><span>物理学在做的事情就是将对象（原子）的第二性质还原为第一性质</span></p></li></ul></li><li><p><span>原子本身是不生不灭的，原子的结合使万物产生，原子的分离使物体消失</span></p></li><li><p><span>原子在数量上是无限的，但在性质上没有差别，仅在形状、大小和位置排列上有差别</span></p></li><li><p><span>原子处于永恒的、无目的的机械运动之中</span></p></li></ul><p><strong><span>目的论的质疑</span></strong></p><ul><li><p><span>目的性是</span><strong><span>第一要义</span></strong><span>，目的产生</span><strong><span>规约</span></strong></p></li><li><p><span>原子论中，目的性可以被还原为非目的性的东西，所以目的是不存在的</span></p></li><li><p><span>机械唯物主义这个封装中，是反对目的性的</span></p></li></ul><h3 id='第二章智者派与苏格拉底派'><span>第二章：智者派与苏格拉底派</span></h3><h4 id='对问题的问题---持存的事物是否存在'><span>对问题的问题—持存的事物是否存在？</span></h4><ul><li><p><span>真 - 善 - 美的确定性越来越弱</span></p></li></ul><ul><li><p><span>关于事物终极原则的争论导致了一种怀疑主义的倾向：人类理性是否有能力发现自然的真理？</span></p></li><li><p><span>关于真的问题与关于善的问题深深地纠缠在了一起。如果人们没有能力认识到任何普遍的真理，那么是否存在一个普遍的善？</span></p><ul><li><p><span>善这个概念的规约是目的性的</span></p></li></ul></li><li><p><span>道德、审美的事情无法被理性建模，违背了态射的唯一性原理</span></p><ul><li><p><span>很多系统可以建模为态射和对象的复合，态射需要满足唯一性原理，但是很多人文的概念却无法被这样子建模</span></p></li><li><p><span>但是这些概念是存在的，因为我们有这个目的，就需要进行这样子的规约</span></p></li></ul></li></ul><h5 id='智者派'><span>智者派</span></h5><ul><li><p><span>智者（sophist）的含义：原义为有智慧的人。在此专指在雅典主要靠教授演说和辩论的技巧骗取钱财的一帮人</span></p></li><li><p><span>智者的思想及其影响形成了一股反传统潮流</span></p></li><li><p><span>不同的思潮可以用辩论彼此交流碰撞</span></p></li></ul><p>&nbsp;</p>
+</div></div>
+</body>
+</html>
